@@ -1,0 +1,165 @@
+@use '../../styles/var.scss' as *;
+@use '../../styles/theme.scss' as *;
+@use 'sass:map';
+
+// ====================== 尺寸 ======================
+$sizes: (
+  small: (
+    outer: 14px,
+    dot: 6px,
+    font: 12px,
+    gap: 6px,
+  ),
+  medium: (
+    outer: 18px,
+    dot: 8px,
+    font: 14px,
+    gap: 8px,
+  ),
+  large: (
+    outer: 22px,
+    dot: 10px,
+    font: 16px,
+    gap: 10px,
+  ),
+);
+
+// ====================== 颜色 ======================
+$radio-border: $gray-400;
+$radio-bg: $bg-card;
+$radio-checked-border: $color-primary;
+$radio-checked-dot: $color-primary;
+$radio-hover-bg: rgba($color-primary, 0.06);
+$radio-disabled-opacity: 0.45;
+
+$transition-speed: 0.2s;
+
+// ====================== Radio Group ======================
+.mk-radio-group {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+// ====================== Radio 单选项 ======================
+.mk-radio {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  vertical-align: middle;
+
+  // ====================== 尺寸 ======================
+  @each $name, $props in $sizes {
+    &--#{$name} {
+      gap: map.get($props, gap);
+
+      .mk-radio__indicator {
+        width: map.get($props, outer);
+        height: map.get($props, outer);
+      }
+
+      .mk-radio__dot {
+        width: map.get($props, dot);
+        height: map.get($props, dot);
+      }
+
+      .mk-radio__label {
+        font-size: map.get($props, font);
+      }
+    }
+  }
+
+  // ====================== 形状 ======================
+  &--circle {
+    .mk-radio__indicator {
+      border-radius: 50%;
+    }
+    .mk-radio__dot {
+      border-radius: 50%;
+    }
+  }
+
+  &--square {
+    .mk-radio__indicator {
+      border-radius: 3px;
+    }
+    .mk-radio__dot {
+      border-radius: 1px;
+    }
+  }
+
+  // ====================== 指示器 ======================
+  &__indicator {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    border: 1.5px solid $radio-border;
+    background-color: $radio-bg;
+    transition: border-color $transition-speed ease, background-color $transition-speed ease;
+  }
+
+  &__dot {
+    background-color: $radio-checked-dot;
+    transform: scale(0);
+    transition: transform $transition-speed cubic-bezier(0.12, 0.4, 0.29, 1.46);
+  }
+
+  // ====================== 文字 ======================
+  &__label {
+    color: $text-body;
+    line-height: 1;
+  }
+
+  // ====================== hover ======================
+  &:hover:not(.mk-radio--disabled) {
+    .mk-radio__indicator {
+      border-color: $color-primary;
+      background-color: $radio-hover-bg;
+    }
+  }
+
+  // ====================== 选中态 ======================
+  &--checked {
+    .mk-radio__indicator {
+      border-color: $radio-checked-border;
+      background-color: $radio-bg;
+    }
+
+    .mk-radio__dot {
+      transform: scale(1);
+    }
+
+    .mk-radio__label {
+      color: $text-title;
+    }
+
+    &:hover:not(.mk-radio--disabled) {
+      .mk-radio__indicator {
+        background-color: $radio-hover-bg;
+      }
+    }
+  }
+
+  // ====================== 禁用态 ======================
+  &--disabled {
+    cursor: not-allowed;
+    opacity: $radio-disabled-opacity;
+
+    &:hover .mk-radio__indicator {
+      border-color: $radio-border;
+      background-color: $radio-bg;
+    }
+  }
+
+  // ====================== Focus-visible ======================
+  &:focus-visible:not(.mk-radio--disabled) {
+    .mk-radio__indicator {
+      box-shadow: 0 0 0 2px $focus-shadow;
+    }
+  }
+}
