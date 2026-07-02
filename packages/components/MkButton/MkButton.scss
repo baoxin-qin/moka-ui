@@ -1,0 +1,303 @@
+@use '../../styles/var.scss' as *;
+@use '../../styles/theme.scss' as *;
+@use 'sass:map';
+@use 'sass:list';
+
+// ====================== 按钮尺寸 ======================
+$sizes: (
+  small: (
+    padding: 4px 12px,
+    font-size: 12px,
+    line-height: 20px,
+    height: 28px,
+    min-width: 56px,
+  ),
+  medium: (
+    padding: 8px 20px,
+    font-size: 14px,
+    line-height: 22px,
+    height: 36px,
+    min-width: 72px,
+  ),
+  large: (
+    padding: 12px 28px,
+    font-size: 16px,
+    line-height: 26px,
+    height: 44px,
+    min-width: 88px,
+  ),
+);
+
+// ====================== 按钮形状 ======================
+$shapes: (
+  rectangle: 6px,
+  square: 0,
+  circle: 50%,
+  round: 999px,
+);
+
+// ====================== 各类型基础色映射 ======================
+// (color, hover, active, disabled, base-文字色)
+$type-colors: (
+  primary: $color-primary $color-primary-hover $color-primary-active $color-primary-disabled #fff,
+  success: $color-success $color-success-hover $color-success-active $color-success-disabled #fff,
+  danger: $color-danger $color-danger-hover $color-danger-active $color-danger-disabled #fff,
+  warning: $color-warning $color-warning-hover $color-warning-active $color-warning-disabled #fff,
+  info: $color-info $color-info-hover $color-info-active $color-info-disabled #fff,
+  default: $color-default-bg $color-default-hover $color-default-active $gray-400 $gray-600,
+);
+
+// ====================== 基础按钮样式 ======================
+.mk-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid transparent;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: middle;
+  white-space: nowrap;
+  text-decoration: none;
+  font-family: inherit;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+
+  // ====================== 尺寸 ======================
+  @each $size, $props in $sizes {
+    &--#{$size} {
+      padding: map.get($props, padding);
+      font-size: map.get($props, font-size);
+      line-height: map.get($props, line-height);
+      height: map.get($props, height);
+      min-width: map.get($props, min-width);
+    }
+  }
+
+  // ====================== 形状 ======================
+  @each $shape, $radius in $shapes {
+    &--#{$shape} {
+      border-radius: $radius;
+    }
+  }
+
+  // circle 形状需要等宽高
+  &--circle {
+    padding: 0;
+
+    &.mk-button--small {
+      width: 28px;
+    }
+    &.mk-button--medium {
+      width: 36px;
+    }
+    &.mk-button--large {
+      width: 44px;
+    }
+  }
+
+  // ====================== 类型 × 风格 ======================
+  @each $name, $colors in $type-colors {
+    $c: list.nth($colors, 1);
+    $c-hover: list.nth($colors, 2);
+    $c-active: list.nth($colors, 3);
+    $c-disabled: list.nth($colors, 4);
+    $c-text: list.nth($colors, 5);
+
+    &--#{$name} {
+      // ----- base：实心填充 -----
+      &.mk-button--base {
+        background-color: $c;
+        border-color: $c;
+        color: $c-text;
+
+        &:hover:not(.mk-button--disabled) {
+          background-color: $c-hover;
+          border-color: $c-hover;
+        }
+        &:active:not(.mk-button--disabled) {
+          background-color: $c-active;
+          border-color: $c-active;
+        }
+
+        // base ghost：背景透明，文字和边框变色
+        &.mk-button--ghost {
+          background-color: transparent;
+          border-color: $c;
+          color: $c;
+
+          &:hover:not(.mk-button--disabled) {
+            background-color: rgba($c, 0.1);
+            color: $c-hover;
+            border-color: $c-hover;
+          }
+          &:active:not(.mk-button--disabled) {
+            background-color: rgba($c, 0.2);
+            color: $c-active;
+            border-color: $c-active;
+          }
+        }
+      }
+
+      // ----- outline：描边 -----
+      &.mk-button--outline {
+        background-color: transparent;
+        border-color: $c;
+        color: $c;
+
+        &:hover:not(.mk-button--disabled) {
+          background-color: rgba($c, 0.06);
+          color: $c-hover;
+          border-color: $c-hover;
+        }
+        &:active:not(.mk-button--disabled) {
+          background-color: rgba($c, 0.12);
+          color: $c-active;
+          border-color: $c-active;
+        }
+
+        // outline ghost
+        &.mk-button--ghost {
+          border-color: rgba($c, 0.45);
+          color: rgba($c, 0.75);
+
+          &:hover:not(.mk-button--disabled) {
+            border-color: $c;
+            color: $c;
+            background-color: rgba($c, 0.08);
+          }
+          &:active:not(.mk-button--disabled) {
+            border-color: $c-active;
+            color: $c-active;
+            background-color: rgba($c, 0.15);
+          }
+        }
+      }
+
+      // ----- text：纯文字 -----
+      &.mk-button--text {
+        background-color: transparent;
+        border-color: transparent;
+        color: $c;
+
+        &:hover:not(.mk-button--disabled) {
+          background-color: rgba($c, 0.06);
+          color: $c-hover;
+        }
+        &:active:not(.mk-button--disabled) {
+          background-color: rgba($c, 0.12);
+          color: $c-active;
+        }
+
+        // text ghost
+        &.mk-button--ghost {
+          color: rgba($c, 0.65);
+
+          &:hover:not(.mk-button--disabled) {
+            background-color: rgba($c, 0.06);
+            color: $c;
+          }
+          &:active:not(.mk-button--disabled) {
+            background-color: rgba($c, 0.12);
+            color: $c-active;
+          }
+        }
+      }
+
+      // ----- dashed：虚线描边 -----
+      &.mk-button--dashed {
+        background-color: transparent;
+        border-color: $c;
+        border-style: dashed;
+        color: $c;
+
+        &:hover:not(.mk-button--disabled) {
+          background-color: rgba($c, 0.06);
+          color: $c-hover;
+          border-color: $c-hover;
+        }
+        &:active:not(.mk-button--disabled) {
+          background-color: rgba($c, 0.12);
+          color: $c-active;
+          border-color: $c-active;
+        }
+
+        // dashed ghost
+        &.mk-button--ghost {
+          border-color: rgba($c, 0.45);
+          color: rgba($c, 0.75);
+
+          &:hover:not(.mk-button--disabled) {
+            border-color: $c;
+            color: $c;
+            background-color: rgba($c, 0.08);
+          }
+          &:active:not(.mk-button--disabled) {
+            border-color: $c-active;
+            color: $c-active;
+            background-color: rgba($c, 0.15);
+          }
+        }
+      }
+
+      // ----- dotted：点状描边 -----
+      &.mk-button--dotted {
+        background-color: transparent;
+        border-color: $c;
+        border-style: dotted;
+        color: $c;
+
+        &:hover:not(.mk-button--disabled) {
+          background-color: rgba($c, 0.06);
+          color: $c-hover;
+          border-color: $c-hover;
+        }
+        &:active:not(.mk-button--disabled) {
+          background-color: rgba($c, 0.12);
+          color: $c-active;
+          border-color: $c-active;
+        }
+
+        // dotted ghost
+        &.mk-button--ghost {
+          border-color: rgba($c, 0.45);
+          color: rgba($c, 0.75);
+
+          &:hover:not(.mk-button--disabled) {
+            border-color: $c;
+            color: $c;
+            background-color: rgba($c, 0.08);
+          }
+          &:active:not(.mk-button--disabled) {
+            border-color: $c-active;
+            color: $c-active;
+            background-color: rgba($c, 0.15);
+          }
+        }
+      }
+    }
+  }
+
+  // ====================== 禁用态 ======================
+  &--disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  // ====================== 块级 ======================
+  &--block {
+    display: flex;
+    width: 100%;
+  }
+
+  // ====================== Focus 可见 ======================
+  &:focus-visible:not(.mk-button--disabled) {
+    box-shadow: 0 0 0 2px $focus-shadow;
+  }
+}
