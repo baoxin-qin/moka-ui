@@ -28,20 +28,23 @@ import MkCardDemo from '../packages/components/MkCard/MkCardDemo.vue'
 import MkRadioDemo from '../packages/components/MkRadio/MkRadioDemo.vue'
 import MkSwitchDemo from '../packages/components/MkSwitch/MkSwitchDemo.vue'
 import MkTextInputDemo from '../packages/components/MkTextInput/MkTextInputDemo.vue'
+import MkNumberInputDemo from '../packages/components/MkNumberInput/MkNumberInputDemo.vue'
 const components = [
-  { name: 'MkButton',    label: '按钮' },
-  { name: 'MkCard',      label: '卡片' },
-  { name: 'MkRadio',     label: '单选框' },
-  { name: 'MkSwitch',    label: '开关'},
-  { name: 'MkTextInput', label: '文本输入框' },
+  { name: 'MkButton',      label: '按钮' },
+  { name: 'MkCard',        label: '卡片' },
+  { name: 'MkRadio',       label: '单选框' },
+  { name: 'MkSwitch',      label: '开关'},
+  { name: 'MkTextInput',   label: '文本输入框' },
+  { name: 'MkNumberInput', label: '数字输入框'},
 ]
 
 const demoMap: Record<string, any> = {
-  MkButton:    MkButtonDemo,
-  MkCard:      MkCardDemo,
-  MkRadio:     MkRadioDemo,
-  MkSwitch:    MkSwitchDemo,
-  MkTextInput: MkTextInputDemo,
+  MkButton:      MkButtonDemo,
+  MkCard:        MkCardDemo,
+  MkRadio:       MkRadioDemo,
+  MkSwitch:      MkSwitchDemo,
+  MkTextInput:   MkTextInputDemo,
+  MkNumberInput: MkNumberInputDemo,
 }
 
 const current = ref(components[0].name)

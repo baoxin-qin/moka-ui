@@ -1,0 +1,157 @@
+@use '../../styles/var.scss' as *;
+@use '../../styles/theme.scss' as *;
+@use 'sass:map';
+
+// ====================== 尺寸配置 ======================
+$sizes: (
+  small: (
+    input-width: 120px,
+    height: 28px,
+    font-size: 12px,
+    control-width: 24px,
+  ),
+  medium: (
+    input-width: 160px,
+    height: 36px,
+    font-size: 14px,
+    control-width: 32px,
+  ),
+  large: (
+    input-width: 200px,
+    height: 44px,
+    font-size: 16px,
+    control-width: 40px,
+  ),
+);
+
+$transition-speed: 0.2s;
+
+// ====================== 组件样式 ======================
+.mk-number-input {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+
+  // ====================== 尺寸 ======================
+  @each $size, $props in $sizes {
+    &--#{$size} {
+      .mk-number-input__input {
+        width: map.get($props, input-width);
+        height: map.get($props, height);
+        font-size: map.get($props, font-size);
+      }
+
+      .mk-number-input__control {
+        width: map.get($props, control-width);
+        height: map.get($props, height);
+        font-size: map.get($props, font-size);
+      }
+    }
+  }
+
+  // ====================== 数字输入框 ======================
+  &__input {
+    display: block;
+    box-sizing: border-box;
+    border: 1px solid $border-normal;
+    background-color: $bg-card;
+    color: $text-body;
+    font-family: inherit;
+    outline: none;
+    text-align: center;
+    transition: border-color $transition-speed ease, box-shadow $transition-speed ease;
+    -moz-appearance: textfield;
+
+    // 去除 number input 箭头
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    &::placeholder {
+      color: $text-placeholder;
+    }
+
+    // hover
+    &:hover:not(:disabled) {
+      border-color: $gray-400;
+    }
+
+    // focus
+    &:focus:not(:disabled) {
+      border-color: $color-primary;
+      box-shadow: 0 0 0 2px $focus-shadow;
+    }
+  }
+
+  // ====================== 控制按钮 ======================
+  &__control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border: 1px solid $border-normal;
+    color: $text-body;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    outline: none;
+    transition: all $transition-speed ease;
+    user-select: none;
+    vertical-align: middle;
+
+    // 第一个按钮（减）右边圆角
+    &:first-of-type {
+      border-right: none;
+      border-radius: 6px 0 0 6px;
+    }
+
+    // 最后一个按钮（加）左边圆角
+    &:last-of-type {
+      border-left: none;
+      border-radius: 0 6px 6px 0;
+    }
+
+    &:hover:not(:disabled) {
+      background-color: rgba($color-primary, 0.08);
+      color: $color-primary;
+      border-color: $color-primary;
+    }
+
+    &:active:not(:disabled) {
+      background-color: rgba($color-primary, 0.15);
+    }
+
+    &:focus-visible:not(:disabled) {
+      box-shadow: 0 0 0 2px $focus-shadow;
+    }
+  }
+
+  // ====================== 禁用状态 ======================
+  &--disabled {
+    .mk-number-input__input,
+    .mk-number-input__control {
+      cursor: not-allowed;
+      opacity: 0.5;
+      background-color: $gray-100;
+      color: $text-aux;
+      border-color: $gray-200;
+    }
+
+    .mk-number-input__control:hover {
+      background-color: $gray-100;
+      color: $text-aux;
+      border-color: $gray-200;
+    }
+
+    // 禁用时调整按钮边框
+    .mk-number-input__control:first-of-type {
+      border-right: none;
+    }
+
+    .mk-number-input__control:last-of-type {
+      border-left: none;
+    }
+  }
+}
