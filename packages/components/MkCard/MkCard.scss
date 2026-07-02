@@ -1,0 +1,137 @@
+@use '../../styles/var.scss' as *;
+@use '../../styles/theme.scss' as *;
+@use 'sass:map';
+
+// ====================== 卡片尺寸 ======================
+$sizes: (
+  small: (
+    padding: 12px,
+    title-font: 14px,
+    title-margin: 8px,
+    body-font: 13px,
+    body-gap: 6px,
+    footer-margin: 10px,
+    footer-font: 12px,
+  ),
+  medium: (
+    padding: 20px,
+    title-font: 16px,
+    title-margin: 12px,
+    body-font: 14px,
+    body-gap: 8px,
+    footer-margin: 14px,
+    footer-font: 13px,
+  ),
+  large: (
+    padding: 28px,
+    title-font: 18px,
+    title-margin: 16px,
+    body-font: 16px,
+    body-gap: 12px,
+    footer-margin: 18px,
+    footer-font: 14px,
+  ),
+);
+
+// ====================== 组件样式 ======================
+.mk-card {
+  box-sizing: border-box;
+  background-color: $bg-card;
+  border-radius: 8px;
+  transition: box-shadow 0.2s ease;
+
+  // ---- 边框 ----
+  &--border {
+    border: 1px solid $border-normal;
+  }
+
+  &--no-border {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+    &:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  // ====================== 尺寸 ======================
+  @each $name, $props in $sizes {
+    &--#{$name} {
+      padding: map.get($props, padding);
+
+      .mk-card__header {
+        font-size: map.get($props, title-font);
+        margin-bottom: map.get($props, title-margin);
+      }
+
+      .mk-card__body {
+        font-size: map.get($props, body-font);
+        gap: map.get($props, body-gap);
+      }
+
+      .mk-card__footer {
+        font-size: map.get($props, footer-font);
+        margin-top: map.get($props, footer-margin);
+      }
+
+      .mk-card__divider {
+        margin-bottom: map.get($props, title-margin);
+      }
+    }
+  }
+
+  // ====================== 标题 ======================
+  &__header {
+    font-weight: 600;
+    color: $text-title;
+    line-height: 1.4;
+
+    &--left {
+      text-align: left;
+    }
+    &--center {
+      text-align: center;
+    }
+    &--right {
+      text-align: right;
+    }
+  }
+
+  // ====================== 分割线 ======================
+  &__divider {
+    border: none;
+    border-top: 1px dashed $border-light;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+  }
+
+  // ====================== 内容区 ======================
+  &__body {
+    display: flex;
+    flex-direction: column;
+    color: $text-body;
+    line-height: 1.6;
+
+    p {
+      margin: 0;
+      padding: 0;
+    }
+  }
+
+  // ====================== 底部 ======================
+  &__footer {
+    color: $text-aux;
+    border-top: 1px solid $border-light;
+    padding-top: 10px;
+
+    &--left {
+      text-align: left;
+    }
+    &--center {
+      text-align: center;
+    }
+    &--right {
+      text-align: right;
+    }
+  }
+}

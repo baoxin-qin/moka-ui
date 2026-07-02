@@ -24,12 +24,15 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import MkButtonDemo from '../packages/components/MkButton/MkButtonDemo.vue'
+import MkCardDemo from '../packages/components/MkCard/MkCardDemo.vue'
 const components = [
   { name: 'MkButton',    label: '按钮' },
+  { name: 'MkCard',      label: '卡片' },
 ]
 
 const demoMap: Record<string, any> = {
   MkButton:    MkButtonDemo,
+  MkCard:      MkCardDemo,
 }
 
 const current = ref(components[0].name)
