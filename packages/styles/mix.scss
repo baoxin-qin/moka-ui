@@ -1,0 +1,14 @@
+@use 'sass:color';
+
+/// 生成hover色：提亮、轻微降饱和
+@function color-hover($base) {
+  @return color.adjust($base, $lightness: +12%, $saturation: -5%);
+}
+/// 生成active色：压暗、轻微提饱和
+@function color-active($base) {
+  @return color.adjust($base, $lightness: -10%, $saturation: +4%);
+}
+/// 生成disabled：降低透明度
+@function color-disabled($base) {
+  @return rgba($base, 0.45);
+}

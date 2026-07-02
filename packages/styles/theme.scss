@@ -1,0 +1,56 @@
+@use './var.scss' as *;
+@use './mix.scss' as *;
+
+// ====================== Primary 主色（核心按钮） ======================
+$color-primary: $color-primary-base;
+$color-primary-hover: color-hover($color-primary-base);
+$color-primary-active: color-active($color-primary-base);
+$color-primary-disabled: color-disabled($color-primary-base);
+
+// ====================== Success 成功 ======================
+$color-success: $color-success-base;
+$color-success-hover: color-hover($color-success-base);
+$color-success-active: color-active($color-success-base);
+$color-success-disabled: color-disabled($color-success-base);
+
+// ====================== Warning 警告 ======================
+$color-warning: $color-warning-base;
+$color-warning-hover: color-hover($color-warning-base);
+$color-warning-active: color-active($color-warning-base);
+$color-warning-disabled: color-disabled($color-warning-base);
+
+// ====================== Danger 危险/删除 ======================
+$color-danger: $color-danger-base;
+$color-danger-hover: color-hover($color-danger-base);
+$color-danger-active: color-active($color-danger-base);
+$color-danger-disabled: color-disabled($color-danger-base);
+
+// ====================== Info 提示 ======================
+$color-info: $color-info-base;
+$color-info-hover: color-hover($color-info-base);
+$color-info-active: color-active($color-info-base);
+$color-info-disabled: color-disabled($color-info-base);
+
+// ====================== Default 默认按钮（取消/次要操作） ======================
+$color-default-bg: $color-default-base;
+$color-default-border: $gray-300;
+$color-default-text: $gray-600;
+$color-default-hover: $gray-200;
+$color-default-active: $gray-300;
+$color-default-disabled-text: $gray-400;
+
+// ====================== 文本层级 ======================
+$text-title: $gray-700;
+$text-body: $gray-600;
+$text-aux: $gray-500;
+$text-placeholder: $gray-400;
+
+// ====================== 边框、背景、交互 ======================
+$bg-page: $gray-100;
+$bg-card: #ffffff;
+$border-normal: $gray-300;
+$border-light: $gray-200;
+$mask-bg: $gray-mask;
+$focus-color: $color-primary;
+$focus-shadow-color: $focus-shadow;
+$bg-selected: $selected-bg;
