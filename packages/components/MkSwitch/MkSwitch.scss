@@ -1,0 +1,151 @@
+@use '../../styles/var.scss' as *;
+@use '../../styles/theme.scss' as *;
+@use 'sass:map';
+
+// ====================== 开关尺寸 ======================
+$sizes: (
+  small: (
+    track-width: 28px,
+    track-height: 16px,
+    thumb-size: 12px,
+    thumb-offset: 12px,
+    label-font: 12px,
+    gap: 6px,
+  ),
+  medium: (
+    track-width: 40px,
+    track-height: 22px,
+    thumb-size: 18px,
+    thumb-offset: 18px,
+    label-font: 14px,
+    gap: 8px,
+  ),
+  large: (
+    track-width: 52px,
+    track-height: 28px,
+    thumb-size: 24px,
+    thumb-offset: 24px,
+    label-font: 16px,
+    gap: 10px,
+  ),
+);
+
+// ====================== 轨道/滑块通用变量 ======================
+$track-checked-bg: $color-primary;
+$track-checked-hover-bg: $color-primary-hover;
+$track-unchecked-bg: $gray-300;
+$track-unchecked-hover-bg: $gray-400;
+$thumb-bg: #fff;
+$thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+$transition-duration: 0.25s;
+
+// ====================== 组件样式 ======================
+.mk-switch {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+
+  // ---- 焦点可见 ----
+  &:focus-visible:not(.mk-switch--disabled) {
+    .mk-switch__track {
+      box-shadow: 0 0 0 2px $focus-shadow;
+    }
+  }
+
+  // ====================== 尺寸 ======================
+  @each $name, $props in $sizes {
+    &--#{$name} {
+      gap: map.get($props, gap);
+
+      .mk-switch__track {
+        width: map.get($props, track-width);
+        height: map.get($props, track-height);
+        border-radius: map.get($props, track-height);
+      }
+
+      .mk-switch__thumb {
+        width: map.get($props, thumb-size);
+        height: map.get($props, thumb-size);
+      }
+
+      .mk-switch__label {
+        font-size: map.get($props, label-font);
+      }
+    }
+  }
+
+  // ====================== 轨道 & 滑块 ======================
+  &__track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    background-color: $track-unchecked-bg;
+    transition: background-color $transition-duration ease;
+    flex-shrink: 0;
+  }
+
+  &__thumb {
+    position: absolute;
+    left: 2px;
+    background-color: $thumb-bg;
+    border-radius: 50%;
+    box-shadow: $thumb-shadow;
+    transition: transform $transition-duration ease;
+  }
+
+  // ====================== 选中态 ======================
+  &--checked {
+    .mk-switch__track {
+      background-color: $track-checked-bg;
+    }
+
+    &:hover:not(.mk-switch--disabled) .mk-switch__track {
+      background-color: $track-checked-hover-bg;
+    }
+
+    @each $name, $props in $sizes {
+      &.mk-switch--#{$name} .mk-switch__thumb {
+        transform: translateX(map.get($props, thumb-offset));
+      }
+    }
+  }
+
+  // 未选中 hover
+  &:hover:not(.mk-switch--disabled):not(.mk-switch--checked) {
+    .mk-switch__track {
+      background-color: $track-unchecked-hover-bg;
+    }
+  }
+
+  // ====================== 禁用态 ======================
+  &--disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  // ====================== label 文字 ======================
+  &__label {
+    line-height: 1;
+    color: $text-body;
+    white-space: nowrap;
+  }
+
+  // 选中时对应 label 加深
+  &--checked {
+    .mk-switch__label--true {
+      color: $color-primary;
+      font-weight: 500;
+    }
+  }
+
+  &:not(.mk-switch--checked) {
+    .mk-switch__label--false {
+      color: $text-body;
+      font-weight: 500;
+    }
+  }
+}
