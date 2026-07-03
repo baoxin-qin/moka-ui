@@ -31,6 +31,7 @@ const demoModules = import.meta.glob('../packages/components/**/*Demo.vue', { ea
 const componentLabelMap = {
   MkButton: '按钮',
   MkCard: '卡片',
+  MkColorPicker: '颜色选择器',
   MkRadio: '单选框',
   MkSlider: '滑动选择器',
   MkSwitch: '开关',
