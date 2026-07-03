@@ -42,6 +42,7 @@ const props = withDefaults(defineProps<MkSliderProps>(), {
   min: 0,
   max: 10,
   step: 1,
+  size: 'medium',
 })
 
 const emit = defineEmits<MkSliderEmits>()
@@ -86,6 +87,7 @@ const thumbStyle = computed(() => ({
 
 const wrapperClass = computed(() => [
   'mk-slider',
+  `mk-slider--${props.size}`,
   {
     'mk-slider--disabled': props.disabled,
     'mk-slider--with-value': showValue,

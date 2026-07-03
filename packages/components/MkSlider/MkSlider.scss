@@ -1,26 +1,87 @@
 @use '../../styles/var.scss' as *;
 @use '../../styles/theme.scss' as *;
+@use 'sass:map';
 
-$thumb-size: 20px;
-$rail-height: 4px;
 $transition-speed: 0.2s;
+
+// ====================== 各尺寸配置 ======================
+$sizes: (
+  small: (
+    rail-width: 160px,
+    rail-height: 3px,
+    thumb-size: 14px,
+    thumb-border: 2px,
+    focus-ring: 3px,
+    value-font: 12px,
+    gap: 10px,
+  ),
+  medium: (
+    rail-width: 200px,
+    rail-height: 4px,
+    thumb-size: 20px,
+    thumb-border: 2px,
+    focus-ring: 4px,
+    value-font: 14px,
+    gap: 12px,
+  ),
+  large: (
+    rail-width: 260px,
+    rail-height: 6px,
+    thumb-size: 26px,
+    thumb-border: 3px,
+    focus-ring: 5px,
+    value-font: 16px,
+    gap: 14px,
+  ),
+);
 
 // ====================== 组件样式 ======================
 .mk-slider {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
   box-sizing: border-box;
   padding: 8px 0;
   user-select: none;
 
+  // ====================== 尺寸 ======================
+  @each $name, $props in $sizes {
+    &--#{$name} {
+      gap: map.get($props, gap);
+
+      .mk-slider__rail {
+        width: map.get($props, rail-width);
+        height: map.get($props, rail-height);
+      }
+
+      .mk-slider__thumb {
+        width: map.get($props, thumb-size);
+        height: map.get($props, thumb-size);
+        border-width: map.get($props, thumb-border);
+
+        &:hover:not(.mk-slider__thumb--disabled) {
+          box-shadow: 0 0 0 map.get($props, focus-ring) $focus-shadow;
+        }
+
+        &:focus-visible:not(.mk-slider__thumb--disabled) {
+          box-shadow: 0 0 0 map.get($props, focus-ring) $focus-shadow;
+        }
+
+        &--dragging {
+          box-shadow: 0 0 0 map.get($props, focus-ring) $focus-shadow;
+        }
+      }
+
+      .mk-slider__value {
+        font-size: map.get($props, value-font);
+      }
+    }
+  }
+
   // ====================== 滑轨 ======================
   &__rail {
     position: relative;
-    width: 200px;
-    height: $rail-height;
     background-color: $gray-300;
-    border-radius: 2px;
+    border-radius: 999px;
     cursor: pointer;
     // 扩大点击热区
     padding: 8px 0;
@@ -42,7 +103,7 @@ $transition-speed: 0.2s;
     left: 0;
     height: 100%;
     background-color: $color-primary;
-    border-radius: 2px;
+    border-radius: 999px;
     transition: background-color $transition-speed ease;
     pointer-events: none;
   }
@@ -51,30 +112,14 @@ $transition-speed: 0.2s;
   &__thumb {
     position: absolute;
     top: 50%;
-    width: $thumb-size;
-    height: $thumb-size;
     background-color: $bg-card;
-    border: 2px solid $color-primary;
+    border-style: solid;
+    border-color: $color-primary;
     border-radius: 50%;
     transform: translate(-50%, -50%);
     cursor: grab;
     transition: box-shadow $transition-speed ease, border-color $transition-speed ease;
     z-index: 2;
-
-    &:hover:not(.mk-slider__thumb--disabled) {
-      box-shadow: 0 0 0 4px $focus-shadow;
-    }
-
-    &:focus-visible:not(.mk-slider__thumb--disabled) {
-      outline: none;
-      box-shadow: 0 0 0 4px $focus-shadow;
-    }
-
-    &--dragging {
-      cursor: grabbing;
-      box-shadow: 0 0 0 4px $focus-shadow;
-      border-color: $color-primary-active;
-    }
 
     &--disabled {
       cursor: not-allowed;
@@ -86,7 +131,6 @@ $transition-speed: 0.2s;
   // ====================== 数值提示 ======================
   &__value {
     min-width: 32px;
-    font-size: 14px;
     font-weight: 500;
     color: $text-title;
     text-align: center;

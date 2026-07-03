@@ -14,6 +14,10 @@ export type MkSliderProps = {
     min?: number;
     max?: number;
     step?: number;
+
+    // 选择器大小
+    // 默认值：medium
+    size?: 'small' | 'medium' | 'large';
 }
 
 export type MkSliderEmits = {

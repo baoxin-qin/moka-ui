@@ -9,6 +9,25 @@
     </section>
 
     <section>
+      <h3>不同尺寸</h3>
+      <div class="demo-item">
+        <span class="demo-label">small</span>
+        <MkSlider :defaultValue="value7" size="small" @change="value7 = $event" />
+        <span class="demo-value">{{ value7 }}</span>
+      </div>
+      <div class="demo-item">
+        <span class="demo-label">medium</span>
+        <MkSlider :defaultValue="value8" size="medium" @change="value8 = $event" />
+        <span class="demo-value">{{ value8 }}</span>
+      </div>
+      <div class="demo-item">
+        <span class="demo-label">large</span>
+        <MkSlider :defaultValue="value9" size="large" @change="value9 = $event" />
+        <span class="demo-value">{{ value9 }}</span>
+      </div>
+    </section>
+
+    <section>
       <h3>自定义范围</h3>
       <MkSlider :defaultValue="value2" :min="0" :max="100" :step="5" @change="value2 = $event" />
       <p class="demo-tip">范围 0-100，步长 5，当前值: {{ value2 }}</p>
@@ -51,6 +70,9 @@ const value3 = ref(7)
 const value4 = ref(3)
 const value5 = ref(25)
 const value6 = ref(0)
+const value7 = ref(4)
+const value8 = ref(5)
+const value9 = ref(6)
 </script>
 
 <style scoped>
