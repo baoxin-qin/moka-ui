@@ -23,31 +23,40 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import MkButtonDemo from '../packages/components/MkButton/MkButtonDemo.vue'
-import MkCardDemo from '../packages/components/MkCard/MkCardDemo.vue'
-import MkRadioDemo from '../packages/components/MkRadio/MkRadioDemo.vue'
-import MkSwitchDemo from '../packages/components/MkSwitch/MkSwitchDemo.vue'
-import MkTextInputDemo from '../packages/components/MkTextInput/MkTextInputDemo.vue'
-import MkNumberInputDemo from '../packages/components/MkNumberInput/MkNumberInputDemo.vue'
-const components = [
-  { name: 'MkButton',      label: '按钮' },
-  { name: 'MkCard',        label: '卡片' },
-  { name: 'MkRadio',       label: '单选框' },
-  { name: 'MkSwitch',      label: '开关'},
-  { name: 'MkTextInput',   label: '文本输入框' },
-  { name: 'MkNumberInput', label: '数字输入框'},
-]
 
-const demoMap: Record<string, any> = {
-  MkButton:      MkButtonDemo,
-  MkCard:        MkCardDemo,
-  MkRadio:       MkRadioDemo,
-  MkSwitch:      MkSwitchDemo,
-  MkTextInput:   MkTextInputDemo,
-  MkNumberInput: MkNumberInputDemo,
+// 1. 批量导入所有 Demo 组件（匹配 MkxxxDemo.vue 格式）
+const demoModules = import.meta.glob('../packages/components/**/*Demo.vue', { eager: true })
+
+// 2. 定义组件名称与中文标签的映射（仅需维护这个映射表，新增组件时只加这一行）
+const componentLabelMap = {
+  MkButton: '按钮',
+  MkCard: '卡片',
+  MkRadio: '单选框',
+  MkSlider: '滑动选择器',
+  MkSwitch: '开关',
+  MkTextInput: '文本输入框',
+  MkNumberInput: '数字输入框',
+  // 新增组件时，只需要在这里加一行，比如：
+  // MkDialog: '对话框',
 }
 
-const current = ref(components[0].name)
+// 3. 自动生成 components 数组和 demoMap 映射表
+const components = Object.keys(componentLabelMap).map(name => ({
+  name,
+  label: componentLabelMap[name as keyof typeof componentLabelMap]
+}))
+
+const demoMap: Record<string, any> = {}
+for (const path in demoModules) {
+  // 从文件路径中提取组件名（比如从 MkButtonDemo.vue 中提取 MkButton）
+  const match = path.match(/Mk(\w+)Demo\.vue/)
+  if (match) {
+    const componentName = `Mk${match[1]}`
+    demoMap[componentName] = (demoModules[path] as { default: any }).default
+  }
+}
+
+const current = ref(components[0]?.name || '')
 </script>
 
 <style>
